@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+flask
+folium
+plotly
+geopy
+faker
+python-dateutil
+flask-cors

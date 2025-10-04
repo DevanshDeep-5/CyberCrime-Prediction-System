@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_2443bc01e50aecf71e43f8e305f1712f {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_2443bc01e50aecf71e43f8e305f1712f" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_2443bc01e50aecf71e43f8e305f1712f = L.map(
+                "map_2443bc01e50aecf71e43f8e305f1712f",
+                {
+                    center: [23.0, 78.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_c49b58a0a253218d505804bf1593573e = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c49b58a0a253218d505804bf1593573e.addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var heat_map_d150244b680e00f698bfcb0a2eee4865 = L.heatLayer(
+                [[13.08359197626743, 80.26857375852308, 1.0], [17.385130064919274, 78.48693675108143, 1.0], [19.07579396701122, 72.87806967520106, 1.0], [22.57404111095722, 88.36346963204934, 1.0], [28.54614955471728, 77.1997312730782, 1.0], [12.971603389234462, 77.59515564440456, 1.0], [18.52059793528896, 73.85400907753089, 1.0], [23.023437418881414, 72.57077001287566, 1.0]],
+                {
+  "minOpacity": 0.3,
+  "maxZoom": 18,
+  "radius": 25,
+  "blur": 20,
+  "gradient": {
+  0.4: "blue",
+  0.6: "yellow",
+  0.8: "orange",
+  1.0: "red",
+},
+}
+            );
+        
+    
+            heat_map_d150244b680e00f698bfcb0a2eee4865.addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var marker_cafc4b9d42903f2418de224e11adffba = L.marker(
+                [13.08359197626743, 80.26857375852308],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_24ae346fd564dcd154e62260bc6f0d4d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_40897e9f7daf7571a8d8d647c84b825c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9d08f5c9f086f1dcb0573d673b46856b = $(`<div id="html_9d08f5c9f086f1dcb0573d673b46856b" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 153<br>                 <b>Total Amount:</b> ₹2,093,865                 </div>`)[0];
+                popup_40897e9f7daf7571a8d8d647c84b825c.setContent(html_9d08f5c9f086f1dcb0573d673b46856b);
+            
+        
+
+        marker_cafc4b9d42903f2418de224e11adffba.bindPopup(popup_40897e9f7daf7571a8d8d647c84b825c)
+        ;
+
+        
+    
+    
+                marker_cafc4b9d42903f2418de224e11adffba.setIcon(icon_24ae346fd564dcd154e62260bc6f0d4d);
+            
+    
+            var marker_61a0ddbc465f7654ddcea9e4535c38ba = L.marker(
+                [17.385130064919274, 78.48693675108143],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_622d12ee64db0bc9ac1856285c4dde66 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_af22be52e3e40fa208305fbbe475e043 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e6aa10abafe14c85c1533f5a35f3b45 = $(`<div id="html_6e6aa10abafe14c85c1533f5a35f3b45" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 133<br>                 <b>Total Amount:</b> ₹1,720,801                 </div>`)[0];
+                popup_af22be52e3e40fa208305fbbe475e043.setContent(html_6e6aa10abafe14c85c1533f5a35f3b45);
+            
+        
+
+        marker_61a0ddbc465f7654ddcea9e4535c38ba.bindPopup(popup_af22be52e3e40fa208305fbbe475e043)
+        ;
+
+        
+    
+    
+                marker_61a0ddbc465f7654ddcea9e4535c38ba.setIcon(icon_622d12ee64db0bc9ac1856285c4dde66);
+            
+    
+            var marker_dbb7f64d83982b41019d23718d463838 = L.marker(
+                [19.07579396701122, 72.87806967520106],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_6e2c754cd80e41a65a13551e8246db93 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b277666f390555744c7ddde947d50cc6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8eb1b46a3d4caa98fbae9fbf21fda5ea = $(`<div id="html_8eb1b46a3d4caa98fbae9fbf21fda5ea" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 192<br>                 <b>Total Amount:</b> ₹2,254,752                 </div>`)[0];
+                popup_b277666f390555744c7ddde947d50cc6.setContent(html_8eb1b46a3d4caa98fbae9fbf21fda5ea);
+            
+        
+
+        marker_dbb7f64d83982b41019d23718d463838.bindPopup(popup_b277666f390555744c7ddde947d50cc6)
+        ;
+
+        
+    
+    
+                marker_dbb7f64d83982b41019d23718d463838.setIcon(icon_6e2c754cd80e41a65a13551e8246db93);
+            
+    
+            var marker_af540b913b7db8497821ffe3cb01a015 = L.marker(
+                [22.57404111095722, 88.36346963204934],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_f8155c14eea3608f0c055d1dbca92fb9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9bc5eb6559a2a1511ca492be54bbf95c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cc36f4334933aebe5f40fba14967740b = $(`<div id="html_cc36f4334933aebe5f40fba14967740b" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 127<br>                 <b>Total Amount:</b> ₹1,742,579                 </div>`)[0];
+                popup_9bc5eb6559a2a1511ca492be54bbf95c.setContent(html_cc36f4334933aebe5f40fba14967740b);
+            
+        
+
+        marker_af540b913b7db8497821ffe3cb01a015.bindPopup(popup_9bc5eb6559a2a1511ca492be54bbf95c)
+        ;
+
+        
+    
+    
+                marker_af540b913b7db8497821ffe3cb01a015.setIcon(icon_f8155c14eea3608f0c055d1dbca92fb9);
+            
+    
+            var marker_30bb2d3f69b74bd4b2800f138d9124e8 = L.marker(
+                [28.54614955471728, 77.1997312730782],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_958ce3dfa0442734a8a312265e2c4fae = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_432b62fba627c5a5a2a69db199877abd = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f31fe168a14931df3eb593217dde4a1 = $(`<div id="html_2f31fe168a14931df3eb593217dde4a1" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 429<br>                 <b>Total Amount:</b> ₹5,143,999                 </div>`)[0];
+                popup_432b62fba627c5a5a2a69db199877abd.setContent(html_2f31fe168a14931df3eb593217dde4a1);
+            
+        
+
+        marker_30bb2d3f69b74bd4b2800f138d9124e8.bindPopup(popup_432b62fba627c5a5a2a69db199877abd)
+        ;
+
+        
+    
+    
+                marker_30bb2d3f69b74bd4b2800f138d9124e8.setIcon(icon_958ce3dfa0442734a8a312265e2c4fae);
+            
+    
+            var marker_59098ac60df39b02c830c432841c5c40 = L.marker(
+                [12.971603389234462, 77.59515564440456],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_5a4008bd0d638c2c759733bfd52d18e4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_5cdc5b3d3a3001bf0d349dae3f2f1774 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cd7f375554e128dde341f37dd3dfb367 = $(`<div id="html_cd7f375554e128dde341f37dd3dfb367" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 129<br>                 <b>Total Amount:</b> ₹1,421,513                 </div>`)[0];
+                popup_5cdc5b3d3a3001bf0d349dae3f2f1774.setContent(html_cd7f375554e128dde341f37dd3dfb367);
+            
+        
+
+        marker_59098ac60df39b02c830c432841c5c40.bindPopup(popup_5cdc5b3d3a3001bf0d349dae3f2f1774)
+        ;
+
+        
+    
+    
+                marker_59098ac60df39b02c830c432841c5c40.setIcon(icon_5a4008bd0d638c2c759733bfd52d18e4);
+            
+    
+            var marker_d13463ed3032fbc08a33dc6f5594213c = L.marker(
+                [18.52059793528896, 73.85400907753089],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_03a18b5ef2fad9bb09377fd90f06eebb = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_87bd94412efc53691e36eac402e6d513 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b5cd6a154e439135fbd9ef637d38eb1 = $(`<div id="html_3b5cd6a154e439135fbd9ef637d38eb1" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 114<br>                 <b>Total Amount:</b> ₹1,414,441                 </div>`)[0];
+                popup_87bd94412efc53691e36eac402e6d513.setContent(html_3b5cd6a154e439135fbd9ef637d38eb1);
+            
+        
+
+        marker_d13463ed3032fbc08a33dc6f5594213c.bindPopup(popup_87bd94412efc53691e36eac402e6d513)
+        ;
+
+        
+    
+    
+                marker_d13463ed3032fbc08a33dc6f5594213c.setIcon(icon_03a18b5ef2fad9bb09377fd90f06eebb);
+            
+    
+            var marker_32685869bddad6435c95fbaac878f3d2 = L.marker(
+                [23.023437418881414, 72.57077001287566],
+                {
+}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+            var icon_d281aba2439925be1f83eeffb2e3718f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "alert",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a92f9430f8cac6f3498d959a5979b34d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d510aaf8a3d818a5ec5ac6907d2d3ab = $(`<div id="html_0d510aaf8a3d818a5ec5ac6907d2d3ab" style="width: 100.0%; height: 100.0%;">                 <b>Risk Score:</b> 100.0<br>                 <b>Frequency:</b> 116<br>                 <b>Total Amount:</b> ₹1,422,484                 </div>`)[0];
+                popup_a92f9430f8cac6f3498d959a5979b34d.setContent(html_0d510aaf8a3d818a5ec5ac6907d2d3ab);
+            
+        
+
+        marker_32685869bddad6435c95fbaac878f3d2.bindPopup(popup_a92f9430f8cac6f3498d959a5979b34d)
+        ;
+
+        
+    
+    
+                marker_32685869bddad6435c95fbaac878f3d2.setIcon(icon_d281aba2439925be1f83eeffb2e3718f);
+            
+    
+            var circle_7f25240ca09fe14248d8380729e9394a = L.circle(
+                [19.076, 72.8777],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_d0a722412a6182c129473518f1685d94 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_249ec2d729aec6693f6dda3008e310b4 = $(`<div id="html_249ec2d729aec6693f6dda3008e310b4" style="width: 100.0%; height: 100.0%;">Mumbai</div>`)[0];
+                popup_d0a722412a6182c129473518f1685d94.setContent(html_249ec2d729aec6693f6dda3008e310b4);
+            
+        
+
+        circle_7f25240ca09fe14248d8380729e9394a.bindPopup(popup_d0a722412a6182c129473518f1685d94)
+        ;
+
+        
+    
+    
+            var circle_73142546b257d1a4facbcdc59dc63175 = L.circle(
+                [28.6139, 77.209],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_646c4eab0285cc786e36503050ba9dcf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ceeec7b79468ba533b632e83b7ed75d = $(`<div id="html_3ceeec7b79468ba533b632e83b7ed75d" style="width: 100.0%; height: 100.0%;">Delhi</div>`)[0];
+                popup_646c4eab0285cc786e36503050ba9dcf.setContent(html_3ceeec7b79468ba533b632e83b7ed75d);
+            
+        
+
+        circle_73142546b257d1a4facbcdc59dc63175.bindPopup(popup_646c4eab0285cc786e36503050ba9dcf)
+        ;
+
+        
+    
+    
+            var circle_20f387e1f36e0861d458af4f680b6fd5 = L.circle(
+                [12.9716, 77.5946],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_800bd6c91069f52050c84cb6d78ed80f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_14ec412fa9a3fa30f736df886c0d3902 = $(`<div id="html_14ec412fa9a3fa30f736df886c0d3902" style="width: 100.0%; height: 100.0%;">Bangalore</div>`)[0];
+                popup_800bd6c91069f52050c84cb6d78ed80f.setContent(html_14ec412fa9a3fa30f736df886c0d3902);
+            
+        
+
+        circle_20f387e1f36e0861d458af4f680b6fd5.bindPopup(popup_800bd6c91069f52050c84cb6d78ed80f)
+        ;
+
+        
+    
+    
+            var circle_d95f76b0ec3c69f233e96a73643b5972 = L.circle(
+                [22.5726, 88.3639],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_9cd49b0157e6ee9e9e2eaa320eb82956 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5dd3e4e6f93738fe162215a515726d10 = $(`<div id="html_5dd3e4e6f93738fe162215a515726d10" style="width: 100.0%; height: 100.0%;">Kolkata</div>`)[0];
+                popup_9cd49b0157e6ee9e9e2eaa320eb82956.setContent(html_5dd3e4e6f93738fe162215a515726d10);
+            
+        
+
+        circle_d95f76b0ec3c69f233e96a73643b5972.bindPopup(popup_9cd49b0157e6ee9e9e2eaa320eb82956)
+        ;
+
+        
+    
+    
+            var circle_f9b339edd81fd2ac04d6b58a9cc05804 = L.circle(
+                [13.0827, 80.2707],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_cdebfb12bb15fc3e86e5d33b82575aa4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_390c9a0c7cb3844a083a893208ee4e1b = $(`<div id="html_390c9a0c7cb3844a083a893208ee4e1b" style="width: 100.0%; height: 100.0%;">Chennai</div>`)[0];
+                popup_cdebfb12bb15fc3e86e5d33b82575aa4.setContent(html_390c9a0c7cb3844a083a893208ee4e1b);
+            
+        
+
+        circle_f9b339edd81fd2ac04d6b58a9cc05804.bindPopup(popup_cdebfb12bb15fc3e86e5d33b82575aa4)
+        ;
+
+        
+    
+    
+            var circle_8f333885ffe79f9a6ad9f7c57fe04f9e = L.circle(
+                [17.385, 78.4867],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_1503b80c7e11390e4cfaee12e8c4895f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e360f00052502d27ae12021878a88f7 = $(`<div id="html_7e360f00052502d27ae12021878a88f7" style="width: 100.0%; height: 100.0%;">Hyderabad</div>`)[0];
+                popup_1503b80c7e11390e4cfaee12e8c4895f.setContent(html_7e360f00052502d27ae12021878a88f7);
+            
+        
+
+        circle_8f333885ffe79f9a6ad9f7c57fe04f9e.bindPopup(popup_1503b80c7e11390e4cfaee12e8c4895f)
+        ;
+
+        
+    
+    
+            var circle_08c5408e864ee84b5b7931959e49b163 = L.circle(
+                [18.5204, 73.8567],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_38f55b5ec939e4b72f7dcd32bec9febe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_10ffa40152236a66e46258d41ab048c2 = $(`<div id="html_10ffa40152236a66e46258d41ab048c2" style="width: 100.0%; height: 100.0%;">Pune</div>`)[0];
+                popup_38f55b5ec939e4b72f7dcd32bec9febe.setContent(html_10ffa40152236a66e46258d41ab048c2);
+            
+        
+
+        circle_08c5408e864ee84b5b7931959e49b163.bindPopup(popup_38f55b5ec939e4b72f7dcd32bec9febe)
+        ;
+
+        
+    
+    
+            var circle_f4b7c1083d421363829bd0d4f4a208dc = L.circle(
+                [23.0225, 72.5714],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_ccdb346592cc7e6004f7f96615519a0b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c638a484542a7712982cdf98e99b775 = $(`<div id="html_4c638a484542a7712982cdf98e99b775" style="width: 100.0%; height: 100.0%;">Ahmedabad</div>`)[0];
+                popup_ccdb346592cc7e6004f7f96615519a0b.setContent(html_4c638a484542a7712982cdf98e99b775);
+            
+        
+
+        circle_f4b7c1083d421363829bd0d4f4a208dc.bindPopup(popup_ccdb346592cc7e6004f7f96615519a0b)
+        ;
+
+        
+    
+    
+            var circle_a6a6047e88a9f7ab7766d54a6da3840d = L.circle(
+                [28.5355, 77.391],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_748a1c487f8e10ad7966c9cd1a51dd83 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a9743f73bbdc8ea946ca760752a74194 = $(`<div id="html_a9743f73bbdc8ea946ca760752a74194" style="width: 100.0%; height: 100.0%;">Noida</div>`)[0];
+                popup_748a1c487f8e10ad7966c9cd1a51dd83.setContent(html_a9743f73bbdc8ea946ca760752a74194);
+            
+        
+
+        circle_a6a6047e88a9f7ab7766d54a6da3840d.bindPopup(popup_748a1c487f8e10ad7966c9cd1a51dd83)
+        ;
+
+        
+    
+    
+            var circle_426b55a0add2986e1fb553b3edfcbee6 = L.circle(
+                [28.4595, 77.0266],
+                {"bubblingMouseEvents": true, "color": "blue", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "blue", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 0.5, "radius": 20000, "stroke": true, "weight": 1}
+            ).addTo(map_2443bc01e50aecf71e43f8e305f1712f);
+        
+    
+        var popup_f30d2793254c7edff6b3263371ae39c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66c6d4691f49831c7fe5b89491a779aa = $(`<div id="html_66c6d4691f49831c7fe5b89491a779aa" style="width: 100.0%; height: 100.0%;">Gurgaon</div>`)[0];
+                popup_f30d2793254c7edff6b3263371ae39c8.setContent(html_66c6d4691f49831c7fe5b89491a779aa);
+            
+        
+
+        circle_426b55a0add2986e1fb553b3edfcbee6.bindPopup(popup_f30d2793254c7edff6b3263371ae39c8)
+        ;
+
+        
+    
+</script>
+</html>
