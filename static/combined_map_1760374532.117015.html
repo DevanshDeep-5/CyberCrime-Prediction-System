@@ -1,0 +1,2665 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_d2878ea5bad3ac6cfe495d3cfd641a35 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+</head>
+<body>
+    
+    
+        <div style="position: fixed; 
+                    bottom: 50px; right: 50px; width: 200px; height: 150px; 
+                    background-color: white; border:2px solid grey; z-index:9999; 
+                    font-size:14px; padding: 10px">
+        <p align="center"><b>Risk Level Legend</b></p>
+        <p><span style="color:red;">●</span> Critical Risk (75-100)</p>
+        <p><span style="color:orange;">●</span> High Risk (50-75)</p>
+        <p><span style="color:yellow;">●</span> Medium Risk (25-50)</p>
+        <p><span style="color:green;">●</span> Low Risk (0-25)</p>
+        </div>
+        
+    
+            <div class="folium-map" id="map_d2878ea5bad3ac6cfe495d3cfd641a35" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_d2878ea5bad3ac6cfe495d3cfd641a35 = L.map(
+                "map_d2878ea5bad3ac6cfe495d3cfd641a35",
+                {
+                    center: [23.0, 78.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 5,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_f3d91b6b195f0875e68d7d724a7b42a6 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_f3d91b6b195f0875e68d7d724a7b42a6.addTo(map_d2878ea5bad3ac6cfe495d3cfd641a35);
+        
+    
+            var heat_map_8a4dd99880b69688c34349490b2003d7 = L.heatLayer(
+                [[13.08359197626743, 80.26857375852308, 1.0], [17.385130064919274, 78.48693675108143, 1.0], [19.07579396701122, 72.87806967520106, 1.0], [22.57404111095722, 88.36346963204934, 1.0], [28.54614955471728, 77.1997312730782, 1.0], [12.971603389234462, 77.59515564440456, 1.0], [18.52059793528896, 73.85400907753089, 1.0], [23.023437418881414, 72.57077001287566, 1.0]],
+                {
+  "minOpacity": 0.2,
+  "maxZoom": 18,
+  "radius": 30,
+  "blur": 25,
+  "gradient": {
+  0.4: "blue",
+  0.6: "yellow",
+  0.8: "orange",
+  1.0: "red",
+},
+}
+            );
+        
+    
+            heat_map_8a4dd99880b69688c34349490b2003d7.addTo(map_d2878ea5bad3ac6cfe495d3cfd641a35);
+        
+    
+            var feature_group_c56f45bc1713077a06d29c6e56471567 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_db542bb020808fe2a1297f8b89bb3541 = L.circleMarker(
+                [13.08359197626743, 80.26857375852308],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_4e0e567a47cfcd03a6891d2119f95abb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_43be859e8f53effc90e994d1e1cd56aa = $(`<div id="html_43be859e8f53effc90e994d1e1cd56aa" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_4e0e567a47cfcd03a6891d2119f95abb.setContent(html_43be859e8f53effc90e994d1e1cd56aa);
+            
+        
+
+        circle_marker_db542bb020808fe2a1297f8b89bb3541.bindPopup(popup_4e0e567a47cfcd03a6891d2119f95abb)
+        ;
+
+        
+    
+    
+            var circle_marker_c6685e4f449b479a2a2e011460f04efe = L.circleMarker(
+                [17.385130064919274, 78.48693675108143],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_d85f0ec2bec9b2f64454256329e6f195 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a0aca50b8ea6b8f4b4b53cb897e5f7da = $(`<div id="html_a0aca50b8ea6b8f4b4b53cb897e5f7da" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_d85f0ec2bec9b2f64454256329e6f195.setContent(html_a0aca50b8ea6b8f4b4b53cb897e5f7da);
+            
+        
+
+        circle_marker_c6685e4f449b479a2a2e011460f04efe.bindPopup(popup_d85f0ec2bec9b2f64454256329e6f195)
+        ;
+
+        
+    
+    
+            var circle_marker_d1420c7e795cce4af66863e49761bc0c = L.circleMarker(
+                [19.07579396701122, 72.87806967520106],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_5a77072973ab0a7cddec7a4d4b9e7c6d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_44cbdccb5a29cdec0cbfb309d46e49e0 = $(`<div id="html_44cbdccb5a29cdec0cbfb309d46e49e0" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_5a77072973ab0a7cddec7a4d4b9e7c6d.setContent(html_44cbdccb5a29cdec0cbfb309d46e49e0);
+            
+        
+
+        circle_marker_d1420c7e795cce4af66863e49761bc0c.bindPopup(popup_5a77072973ab0a7cddec7a4d4b9e7c6d)
+        ;
+
+        
+    
+    
+            var circle_marker_533219dc7f74ccba8c5685588d720b68 = L.circleMarker(
+                [22.57404111095722, 88.36346963204934],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_43f9f238e0141490c0176a477ffb6821 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_59f7a12791d67f64b6a90d5f8f890d67 = $(`<div id="html_59f7a12791d67f64b6a90d5f8f890d67" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_43f9f238e0141490c0176a477ffb6821.setContent(html_59f7a12791d67f64b6a90d5f8f890d67);
+            
+        
+
+        circle_marker_533219dc7f74ccba8c5685588d720b68.bindPopup(popup_43f9f238e0141490c0176a477ffb6821)
+        ;
+
+        
+    
+    
+            var circle_marker_49421af4f3c07d249cbaab90bfc8b834 = L.circleMarker(
+                [28.54614955471728, 77.1997312730782],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_1f7897ea866114268efd7441f72a5f26 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_33ce560a6a4ee723476a0bffe0173fa1 = $(`<div id="html_33ce560a6a4ee723476a0bffe0173fa1" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_1f7897ea866114268efd7441f72a5f26.setContent(html_33ce560a6a4ee723476a0bffe0173fa1);
+            
+        
+
+        circle_marker_49421af4f3c07d249cbaab90bfc8b834.bindPopup(popup_1f7897ea866114268efd7441f72a5f26)
+        ;
+
+        
+    
+    
+            var circle_marker_af5319fa1615fd6461bbabf88d97a4a3 = L.circleMarker(
+                [12.971603389234462, 77.59515564440456],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_a0640fc951242f8d34b83be4991f8727 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77450e6dcb3d6d5dbed7ba3caf6c83f9 = $(`<div id="html_77450e6dcb3d6d5dbed7ba3caf6c83f9" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_a0640fc951242f8d34b83be4991f8727.setContent(html_77450e6dcb3d6d5dbed7ba3caf6c83f9);
+            
+        
+
+        circle_marker_af5319fa1615fd6461bbabf88d97a4a3.bindPopup(popup_a0640fc951242f8d34b83be4991f8727)
+        ;
+
+        
+    
+    
+            var circle_marker_f401441ada18155e0a2810f8de266d28 = L.circleMarker(
+                [18.52059793528896, 73.85400907753089],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_714729310f3792f11cc2d7cc682b55f5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a0a4de7dc1d5f8186287ed6ee4fb306 = $(`<div id="html_4a0a4de7dc1d5f8186287ed6ee4fb306" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_714729310f3792f11cc2d7cc682b55f5.setContent(html_4a0a4de7dc1d5f8186287ed6ee4fb306);
+            
+        
+
+        circle_marker_f401441ada18155e0a2810f8de266d28.bindPopup(popup_714729310f3792f11cc2d7cc682b55f5)
+        ;
+
+        
+    
+    
+            var circle_marker_93fe0f9d514d63092f4c237de3cc8b11 = L.circleMarker(
+                [23.023437418881414, 72.57077001287566],
+                {"bubblingMouseEvents": true, "color": "red", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "red", "fillOpacity": 0.7, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 10, "stroke": true, "weight": 3}
+            ).addTo(feature_group_c56f45bc1713077a06d29c6e56471567);
+        
+    
+        var popup_184914ad126262f6cdc680531fe9e1ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa42bbee9e830c8817ec1fc884453890 = $(`<div id="html_aa42bbee9e830c8817ec1fc884453890" style="width: 100.0%; height: 100.0%;">Risk Score: 100.0</div>`)[0];
+                popup_184914ad126262f6cdc680531fe9e1ec.setContent(html_aa42bbee9e830c8817ec1fc884453890);
+            
+        
+
+        circle_marker_93fe0f9d514d63092f4c237de3cc8b11.bindPopup(popup_184914ad126262f6cdc680531fe9e1ec)
+        ;
+
+        
+    
+    
+            feature_group_c56f45bc1713077a06d29c6e56471567.addTo(map_d2878ea5bad3ac6cfe495d3cfd641a35);
+        
+    
+            var feature_group_1abb6177ab4519de65b9bcf18d58bc1d = L.featureGroup(
+                {
+}
+            );
+        
+    
+            feature_group_1abb6177ab4519de65b9bcf18d58bc1d.addTo(map_d2878ea5bad3ac6cfe495d3cfd641a35);
+        
+    
+            var feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_8e69628cdac70b01d00719738762f148 = L.circleMarker(
+                [17.39032138021753, 78.51208477788221],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_0a26b62a2609730c751618936f2e6989 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3548bb7cb341d595e44134783762339a = $(`<div id="html_3548bb7cb341d595e44134783762339a" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_104<br>Bank: ICICI</div>`)[0];
+                popup_0a26b62a2609730c751618936f2e6989.setContent(html_3548bb7cb341d595e44134783762339a);
+            
+        
+
+        circle_marker_8e69628cdac70b01d00719738762f148.bindPopup(popup_0a26b62a2609730c751618936f2e6989)
+        ;
+
+        
+    
+    
+            var circle_marker_3d8775aee33878aa82518adf7e58393c = L.circleMarker(
+                [28.44874836095468, 77.06079412648752],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_67d248f632ac688a3e535f11742d0016 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_446b072705a121ae37756341fd8269a5 = $(`<div id="html_446b072705a121ae37756341fd8269a5" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_60<br>Bank: Canara Bank</div>`)[0];
+                popup_67d248f632ac688a3e535f11742d0016.setContent(html_446b072705a121ae37756341fd8269a5);
+            
+        
+
+        circle_marker_3d8775aee33878aa82518adf7e58393c.bindPopup(popup_67d248f632ac688a3e535f11742d0016)
+        ;
+
+        
+    
+    
+            var circle_marker_b6d9ef1c4809eb69f8b3e46969501e86 = L.circleMarker(
+                [18.581074607180017, 73.8783380424077],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_fd4bd721e809956daac7c9c601cb6443 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec72eedea82c5e07382c72cfb267afc6 = $(`<div id="html_ec72eedea82c5e07382c72cfb267afc6" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_73<br>Bank: PNB</div>`)[0];
+                popup_fd4bd721e809956daac7c9c601cb6443.setContent(html_ec72eedea82c5e07382c72cfb267afc6);
+            
+        
+
+        circle_marker_b6d9ef1c4809eb69f8b3e46969501e86.bindPopup(popup_fd4bd721e809956daac7c9c601cb6443)
+        ;
+
+        
+    
+    
+            var circle_marker_2b274e5e6d341216f473792767152b4d = L.circleMarker(
+                [18.487909132862228, 73.87335422431877],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_1f14f9e455288ebf693eb7c9d9c57f9d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_957f65cb08c90b78e96d43fe7661a8e1 = $(`<div id="html_957f65cb08c90b78e96d43fe7661a8e1" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_82<br>Bank: Canara Bank</div>`)[0];
+                popup_1f14f9e455288ebf693eb7c9d9c57f9d.setContent(html_957f65cb08c90b78e96d43fe7661a8e1);
+            
+        
+
+        circle_marker_2b274e5e6d341216f473792767152b4d.bindPopup(popup_1f14f9e455288ebf693eb7c9d9c57f9d)
+        ;
+
+        
+    
+    
+            var circle_marker_c9b3498e39ecdde6dc10062f59b9af0e = L.circleMarker(
+                [18.5219315452023, 73.87759699030373],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_399289f73b95eb89cfea96bba3bf2a51 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2800586d59ffb3643d4e7a5ee26e74f9 = $(`<div id="html_2800586d59ffb3643d4e7a5ee26e74f9" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_33<br>Bank: Kotak</div>`)[0];
+                popup_399289f73b95eb89cfea96bba3bf2a51.setContent(html_2800586d59ffb3643d4e7a5ee26e74f9);
+            
+        
+
+        circle_marker_c9b3498e39ecdde6dc10062f59b9af0e.bindPopup(popup_399289f73b95eb89cfea96bba3bf2a51)
+        ;
+
+        
+    
+    
+            var circle_marker_21d7db707cea043f2ba7baa95a454cfa = L.circleMarker(
+                [28.67544722965461, 77.18342895627875],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_fc3b155685d5182205eae44f552d1b7b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1cd59154cea5bf46c7c7fd3937f8a8ec = $(`<div id="html_1cd59154cea5bf46c7c7fd3937f8a8ec" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_34<br>Bank: HDFC</div>`)[0];
+                popup_fc3b155685d5182205eae44f552d1b7b.setContent(html_1cd59154cea5bf46c7c7fd3937f8a8ec);
+            
+        
+
+        circle_marker_21d7db707cea043f2ba7baa95a454cfa.bindPopup(popup_fc3b155685d5182205eae44f552d1b7b)
+        ;
+
+        
+    
+    
+            var circle_marker_dc9206ade58e05bddc434fc40b7b5f8e = L.circleMarker(
+                [18.482924881410593, 73.8462110917132],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_cce33219fc76ad69a46c9b4443cdca53 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f07f86490867c90f743348e5a0894ab = $(`<div id="html_3f07f86490867c90f743348e5a0894ab" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_32<br>Bank: Bank of Baroda</div>`)[0];
+                popup_cce33219fc76ad69a46c9b4443cdca53.setContent(html_3f07f86490867c90f743348e5a0894ab);
+            
+        
+
+        circle_marker_dc9206ade58e05bddc434fc40b7b5f8e.bindPopup(popup_cce33219fc76ad69a46c9b4443cdca53)
+        ;
+
+        
+    
+    
+            var circle_marker_1348023c0dffc1e29270949df8b1b5d2 = L.circleMarker(
+                [28.55344752441044, 77.40094799862838],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_5d2b23bae15e0ef9a96f17c26db36d51 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_429ced4151127bbeea070c70c5437519 = $(`<div id="html_429ced4151127bbeea070c70c5437519" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_6<br>Bank: HDFC</div>`)[0];
+                popup_5d2b23bae15e0ef9a96f17c26db36d51.setContent(html_429ced4151127bbeea070c70c5437519);
+            
+        
+
+        circle_marker_1348023c0dffc1e29270949df8b1b5d2.bindPopup(popup_5d2b23bae15e0ef9a96f17c26db36d51)
+        ;
+
+        
+    
+    
+            var circle_marker_edce87f820106eaf5c7a87106e462c86 = L.circleMarker(
+                [28.612009310678605, 77.21547657874108],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_69287971954d77581c5dfb05be7c7901 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e89abcefdd2ad3c4723c4733e6f3ac00 = $(`<div id="html_e89abcefdd2ad3c4723c4733e6f3ac00" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_45<br>Bank: HDFC</div>`)[0];
+                popup_69287971954d77581c5dfb05be7c7901.setContent(html_e89abcefdd2ad3c4723c4733e6f3ac00);
+            
+        
+
+        circle_marker_edce87f820106eaf5c7a87106e462c86.bindPopup(popup_69287971954d77581c5dfb05be7c7901)
+        ;
+
+        
+    
+    
+            var circle_marker_fc0d6ecb5f1f373879ef8b0579939fca = L.circleMarker(
+                [12.975366358378992, 77.58915323235215],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d7c25aa970547324b0b9550d33a30a91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1ffc953c65f1f4e28136dea7ae37621d = $(`<div id="html_1ffc953c65f1f4e28136dea7ae37621d" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_64<br>Bank: Kotak</div>`)[0];
+                popup_d7c25aa970547324b0b9550d33a30a91.setContent(html_1ffc953c65f1f4e28136dea7ae37621d);
+            
+        
+
+        circle_marker_fc0d6ecb5f1f373879ef8b0579939fca.bindPopup(popup_d7c25aa970547324b0b9550d33a30a91)
+        ;
+
+        
+    
+    
+            var circle_marker_c937c2d8ac9d1aaae6549a336ecf2897 = L.circleMarker(
+                [28.552193412097353, 77.21705531577241],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_574d4ec96b878817a271320cfd25ab62 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c77f19ad921470c4e9fd404f598bde73 = $(`<div id="html_c77f19ad921470c4e9fd404f598bde73" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_66<br>Bank: SBI</div>`)[0];
+                popup_574d4ec96b878817a271320cfd25ab62.setContent(html_c77f19ad921470c4e9fd404f598bde73);
+            
+        
+
+        circle_marker_c937c2d8ac9d1aaae6549a336ecf2897.bindPopup(popup_574d4ec96b878817a271320cfd25ab62)
+        ;
+
+        
+    
+    
+            var circle_marker_f640b40bef047a454999d8bd5e9be4dc = L.circleMarker(
+                [28.46613438991185, 77.37303780563082],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_9dbb45c67d604db0fa746f588aa291dc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d73f511ad19952c266a45f5467ff732b = $(`<div id="html_d73f511ad19952c266a45f5467ff732b" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_55<br>Bank: PNB</div>`)[0];
+                popup_9dbb45c67d604db0fa746f588aa291dc.setContent(html_d73f511ad19952c266a45f5467ff732b);
+            
+        
+
+        circle_marker_f640b40bef047a454999d8bd5e9be4dc.bindPopup(popup_9dbb45c67d604db0fa746f588aa291dc)
+        ;
+
+        
+    
+    
+            var circle_marker_25d4080b12c411701410d6b6f439cdf8 = L.circleMarker(
+                [19.068695515346548, 72.85875765089737],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_3b3072c3c3cb8b809fa89665e6551625 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee99deae2dc75583e8ac3f040084006e = $(`<div id="html_ee99deae2dc75583e8ac3f040084006e" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_134<br>Bank: Axis</div>`)[0];
+                popup_3b3072c3c3cb8b809fa89665e6551625.setContent(html_ee99deae2dc75583e8ac3f040084006e);
+            
+        
+
+        circle_marker_25d4080b12c411701410d6b6f439cdf8.bindPopup(popup_3b3072c3c3cb8b809fa89665e6551625)
+        ;
+
+        
+    
+    
+            var circle_marker_37c5b917c30a595b9fa4382ef1099d1c = L.circleMarker(
+                [19.058628151959823, 72.94543568900774],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_0a27b5980a7c5f7d5e4766ac84d4ee71 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47ae1380a52788e51e9df1c0e2534589 = $(`<div id="html_47ae1380a52788e51e9df1c0e2534589" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_121<br>Bank: ICICI</div>`)[0];
+                popup_0a27b5980a7c5f7d5e4766ac84d4ee71.setContent(html_47ae1380a52788e51e9df1c0e2534589);
+            
+        
+
+        circle_marker_37c5b917c30a595b9fa4382ef1099d1c.bindPopup(popup_0a27b5980a7c5f7d5e4766ac84d4ee71)
+        ;
+
+        
+    
+    
+            var circle_marker_097f6fcb94ab77487741472ecd25a63c = L.circleMarker(
+                [23.01932875757073, 72.56576625115531],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_54c5dae6d79570b2acbf7dbb11723751 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cbf691344993a42468c3280764202883 = $(`<div id="html_cbf691344993a42468c3280764202883" style="width: 100.0%; height: 100.0%;">ATM: ATM_Ahmedabad_71<br>Bank: PNB</div>`)[0];
+                popup_54c5dae6d79570b2acbf7dbb11723751.setContent(html_cbf691344993a42468c3280764202883);
+            
+        
+
+        circle_marker_097f6fcb94ab77487741472ecd25a63c.bindPopup(popup_54c5dae6d79570b2acbf7dbb11723751)
+        ;
+
+        
+    
+    
+            var circle_marker_350544acb8eeb631d6047f7fb11bba2a = L.circleMarker(
+                [28.616474489586693, 77.2103137494359],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_6f8b18de6f8ad377a262937d40043a05 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_018c428fbbe00751e5f15d2209e02614 = $(`<div id="html_018c428fbbe00751e5f15d2209e02614" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_75<br>Bank: SBI</div>`)[0];
+                popup_6f8b18de6f8ad377a262937d40043a05.setContent(html_018c428fbbe00751e5f15d2209e02614);
+            
+        
+
+        circle_marker_350544acb8eeb631d6047f7fb11bba2a.bindPopup(popup_6f8b18de6f8ad377a262937d40043a05)
+        ;
+
+        
+    
+    
+            var circle_marker_d8dd86031efc6c1c1c7edd904dbe5c41 = L.circleMarker(
+                [28.45377042574566, 77.0152896015104],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_790159c3ab9e27b1998b759d894a14ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d7c6e1a44870872a3864cea42572db70 = $(`<div id="html_d7c6e1a44870872a3864cea42572db70" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_6<br>Bank: Axis</div>`)[0];
+                popup_790159c3ab9e27b1998b759d894a14ea.setContent(html_d7c6e1a44870872a3864cea42572db70);
+            
+        
+
+        circle_marker_d8dd86031efc6c1c1c7edd904dbe5c41.bindPopup(popup_790159c3ab9e27b1998b759d894a14ea)
+        ;
+
+        
+    
+    
+            var circle_marker_7765ce67a6db50abf773a409d7f9a47d = L.circleMarker(
+                [28.666642080821862, 77.2258204198027],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_211254add4d89271b6ce231b5a7a02e7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8ac1e3c6689826a44a06d479eee74fe2 = $(`<div id="html_8ac1e3c6689826a44a06d479eee74fe2" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_70<br>Bank: ICICI</div>`)[0];
+                popup_211254add4d89271b6ce231b5a7a02e7.setContent(html_8ac1e3c6689826a44a06d479eee74fe2);
+            
+        
+
+        circle_marker_7765ce67a6db50abf773a409d7f9a47d.bindPopup(popup_211254add4d89271b6ce231b5a7a02e7)
+        ;
+
+        
+    
+    
+            var circle_marker_cb567b5e03d34739c2afb1200662f5e0 = L.circleMarker(
+                [28.46075458043686, 77.0056940195664],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_2cd13b549d50636130ab1fe6ad3198c1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f1ead21783b57e202d929d551cdf56d1 = $(`<div id="html_f1ead21783b57e202d929d551cdf56d1" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_15<br>Bank: PNB</div>`)[0];
+                popup_2cd13b549d50636130ab1fe6ad3198c1.setContent(html_f1ead21783b57e202d929d551cdf56d1);
+            
+        
+
+        circle_marker_cb567b5e03d34739c2afb1200662f5e0.bindPopup(popup_2cd13b549d50636130ab1fe6ad3198c1)
+        ;
+
+        
+    
+    
+            var circle_marker_b6c832fb0b4f338ca1b2682396dc6c9d = L.circleMarker(
+                [28.518894238949393, 77.40536471730024],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_12f69849a8b678e41f2cbb031847ec6a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87435236769690a6ce306cb37aa09caf = $(`<div id="html_87435236769690a6ce306cb37aa09caf" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_86<br>Bank: SBI</div>`)[0];
+                popup_12f69849a8b678e41f2cbb031847ec6a.setContent(html_87435236769690a6ce306cb37aa09caf);
+            
+        
+
+        circle_marker_b6c832fb0b4f338ca1b2682396dc6c9d.bindPopup(popup_12f69849a8b678e41f2cbb031847ec6a)
+        ;
+
+        
+    
+    
+            var circle_marker_423fbeee242a809f2e7d5f0d893e60e3 = L.circleMarker(
+                [19.095300505387097, 72.91192908482769],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_4e2e03fe5b40675cd146e6de8ccc4871 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7214485e9f057a72a774bf5604860e91 = $(`<div id="html_7214485e9f057a72a774bf5604860e91" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_136<br>Bank: SBI</div>`)[0];
+                popup_4e2e03fe5b40675cd146e6de8ccc4871.setContent(html_7214485e9f057a72a774bf5604860e91);
+            
+        
+
+        circle_marker_423fbeee242a809f2e7d5f0d893e60e3.bindPopup(popup_4e2e03fe5b40675cd146e6de8ccc4871)
+        ;
+
+        
+    
+    
+            var circle_marker_f0952b5a9023acc85b3431cf0dafba9e = L.circleMarker(
+                [19.094849901372253, 72.88841485208432],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_e9181ee6e863cd9b92e2c74bef0a9db5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dd8256a74f5f89e294883d90e8c875d1 = $(`<div id="html_dd8256a74f5f89e294883d90e8c875d1" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_6<br>Bank: SBI</div>`)[0];
+                popup_e9181ee6e863cd9b92e2c74bef0a9db5.setContent(html_dd8256a74f5f89e294883d90e8c875d1);
+            
+        
+
+        circle_marker_f0952b5a9023acc85b3431cf0dafba9e.bindPopup(popup_e9181ee6e863cd9b92e2c74bef0a9db5)
+        ;
+
+        
+    
+    
+            var circle_marker_8a9a9d9c0fd52b06db0c01de24f868f5 = L.circleMarker(
+                [13.00693119063065, 77.54441115171389],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_6e8e6589d9be6814f3decba9a525ebcb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6313ac950e7899bbc871a83c1249e734 = $(`<div id="html_6313ac950e7899bbc871a83c1249e734" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_98<br>Bank: PNB</div>`)[0];
+                popup_6e8e6589d9be6814f3decba9a525ebcb.setContent(html_6313ac950e7899bbc871a83c1249e734);
+            
+        
+
+        circle_marker_8a9a9d9c0fd52b06db0c01de24f868f5.bindPopup(popup_6e8e6589d9be6814f3decba9a525ebcb)
+        ;
+
+        
+    
+    
+            var circle_marker_f5b5bdf9cde3cec4eb570002227a3b59 = L.circleMarker(
+                [28.63177398426249, 77.1750621701983],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_06c644f0fe0bbb40ed969f178154ea27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1a47698c344ba60dd0a42692ce6642fd = $(`<div id="html_1a47698c344ba60dd0a42692ce6642fd" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_68<br>Bank: SBI</div>`)[0];
+                popup_06c644f0fe0bbb40ed969f178154ea27.setContent(html_1a47698c344ba60dd0a42692ce6642fd);
+            
+        
+
+        circle_marker_f5b5bdf9cde3cec4eb570002227a3b59.bindPopup(popup_06c644f0fe0bbb40ed969f178154ea27)
+        ;
+
+        
+    
+    
+            var circle_marker_3db220c8c08ee2f937245af09d19fe89 = L.circleMarker(
+                [18.535088937940703, 73.88442544773072],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_04832117cb3b138011a7b38bf3f65e1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0ed6a48f086a772dfc25d4351085bdfa = $(`<div id="html_0ed6a48f086a772dfc25d4351085bdfa" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_68<br>Bank: HDFC</div>`)[0];
+                popup_04832117cb3b138011a7b38bf3f65e1f.setContent(html_0ed6a48f086a772dfc25d4351085bdfa);
+            
+        
+
+        circle_marker_3db220c8c08ee2f937245af09d19fe89.bindPopup(popup_04832117cb3b138011a7b38bf3f65e1f)
+        ;
+
+        
+    
+    
+            var circle_marker_86e956e943bcce9fa1fed24abd53c128 = L.circleMarker(
+                [18.535618565228017, 73.92219344569297],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_65bd9f83a6e631cebf7a2fd5b5de37ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f5a4f6112309c16872783c0a71d13ee6 = $(`<div id="html_f5a4f6112309c16872783c0a71d13ee6" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_60<br>Bank: HDFC</div>`)[0];
+                popup_65bd9f83a6e631cebf7a2fd5b5de37ea.setContent(html_f5a4f6112309c16872783c0a71d13ee6);
+            
+        
+
+        circle_marker_86e956e943bcce9fa1fed24abd53c128.bindPopup(popup_65bd9f83a6e631cebf7a2fd5b5de37ea)
+        ;
+
+        
+    
+    
+            var circle_marker_152d4e742d52d1455012aea8b9b4da4e = L.circleMarker(
+                [28.619016654618385, 77.190610315332],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_b28863ad1f3b677a9601307155921d98 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ebb56c6b2913765131a61480eeabc945 = $(`<div id="html_ebb56c6b2913765131a61480eeabc945" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_125<br>Bank: PNB</div>`)[0];
+                popup_b28863ad1f3b677a9601307155921d98.setContent(html_ebb56c6b2913765131a61480eeabc945);
+            
+        
+
+        circle_marker_152d4e742d52d1455012aea8b9b4da4e.bindPopup(popup_b28863ad1f3b677a9601307155921d98)
+        ;
+
+        
+    
+    
+            var circle_marker_1c95b63c62083eac6702be4e7ebe7df3 = L.circleMarker(
+                [12.990558267132268, 77.60757306162968],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_431052968f326e945fa075c17eab50de = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0a4a3e2f134c48050261e4bb1b6037a = $(`<div id="html_f0a4a3e2f134c48050261e4bb1b6037a" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_7<br>Bank: Canara Bank</div>`)[0];
+                popup_431052968f326e945fa075c17eab50de.setContent(html_f0a4a3e2f134c48050261e4bb1b6037a);
+            
+        
+
+        circle_marker_1c95b63c62083eac6702be4e7ebe7df3.bindPopup(popup_431052968f326e945fa075c17eab50de)
+        ;
+
+        
+    
+    
+            var circle_marker_2f4f0aee9f18f9a1c5fab1b6f54b84df = L.circleMarker(
+                [17.375350092583528, 78.47812432131528],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_ce7f17b7958327953f2fa90fb8e9013d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_654f73f479f6991f3c42669b11671c95 = $(`<div id="html_654f73f479f6991f3c42669b11671c95" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_59<br>Bank: PNB</div>`)[0];
+                popup_ce7f17b7958327953f2fa90fb8e9013d.setContent(html_654f73f479f6991f3c42669b11671c95);
+            
+        
+
+        circle_marker_2f4f0aee9f18f9a1c5fab1b6f54b84df.bindPopup(popup_ce7f17b7958327953f2fa90fb8e9013d)
+        ;
+
+        
+    
+    
+            var circle_marker_6c61c08d85eb3e1b60569080003682c0 = L.circleMarker(
+                [28.45273670617749, 77.01611479369124],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_87d87ca229cb249d1e01d733048b5939 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e2a57e97d65781b76339555fed83acd2 = $(`<div id="html_e2a57e97d65781b76339555fed83acd2" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_17<br>Bank: Axis</div>`)[0];
+                popup_87d87ca229cb249d1e01d733048b5939.setContent(html_e2a57e97d65781b76339555fed83acd2);
+            
+        
+
+        circle_marker_6c61c08d85eb3e1b60569080003682c0.bindPopup(popup_87d87ca229cb249d1e01d733048b5939)
+        ;
+
+        
+    
+    
+            var circle_marker_500dfa233996cc377a7d246bac5f746d = L.circleMarker(
+                [22.603589882372894, 88.32261498950746],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_0680af00da7dd5620c87cd81e39a5029 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c0b24ab0ea18bd0b2e6c4bbb4d36219f = $(`<div id="html_c0b24ab0ea18bd0b2e6c4bbb4d36219f" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_99<br>Bank: Bank of Baroda</div>`)[0];
+                popup_0680af00da7dd5620c87cd81e39a5029.setContent(html_c0b24ab0ea18bd0b2e6c4bbb4d36219f);
+            
+        
+
+        circle_marker_500dfa233996cc377a7d246bac5f746d.bindPopup(popup_0680af00da7dd5620c87cd81e39a5029)
+        ;
+
+        
+    
+    
+            var circle_marker_47d9fcdb3edad226f039d6a445a3cdf6 = L.circleMarker(
+                [18.49799888311157, 73.84468538265399],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_0600458804bf3611c6731102187ce933 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66f8327381622e0de5c2b02ada30615b = $(`<div id="html_66f8327381622e0de5c2b02ada30615b" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_83<br>Bank: HDFC</div>`)[0];
+                popup_0600458804bf3611c6731102187ce933.setContent(html_66f8327381622e0de5c2b02ada30615b);
+            
+        
+
+        circle_marker_47d9fcdb3edad226f039d6a445a3cdf6.bindPopup(popup_0600458804bf3611c6731102187ce933)
+        ;
+
+        
+    
+    
+            var circle_marker_5a648ba5a76f7f66edfc8fd172f5b88e = L.circleMarker(
+                [12.9964550923946, 77.53857308190683],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d15705aa707215d2db3975851b8b5b6c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c81e4ec56d2672675263e8cfba7d3b7 = $(`<div id="html_4c81e4ec56d2672675263e8cfba7d3b7" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_1<br>Bank: SBI</div>`)[0];
+                popup_d15705aa707215d2db3975851b8b5b6c.setContent(html_4c81e4ec56d2672675263e8cfba7d3b7);
+            
+        
+
+        circle_marker_5a648ba5a76f7f66edfc8fd172f5b88e.bindPopup(popup_d15705aa707215d2db3975851b8b5b6c)
+        ;
+
+        
+    
+    
+            var circle_marker_313a398c105ebdd8cc36aee8f4dd0b5c = L.circleMarker(
+                [13.115864440570263, 80.19639955331911],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d35e73c5ce5365049746b83a612ee50f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4ea639424581a46666939392ca77ef6 = $(`<div id="html_b4ea639424581a46666939392ca77ef6" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_28<br>Bank: Kotak</div>`)[0];
+                popup_d35e73c5ce5365049746b83a612ee50f.setContent(html_b4ea639424581a46666939392ca77ef6);
+            
+        
+
+        circle_marker_313a398c105ebdd8cc36aee8f4dd0b5c.bindPopup(popup_d35e73c5ce5365049746b83a612ee50f)
+        ;
+
+        
+    
+    
+            var circle_marker_097f2e97449fb470d4488d3bde5dfc12 = L.circleMarker(
+                [17.357666313243897, 78.47666868679896],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_a69938bf3dcba1c3ea0424874783d365 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_549bda5b1885886fec299e47ccd2613f = $(`<div id="html_549bda5b1885886fec299e47ccd2613f" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_61<br>Bank: Axis</div>`)[0];
+                popup_a69938bf3dcba1c3ea0424874783d365.setContent(html_549bda5b1885886fec299e47ccd2613f);
+            
+        
+
+        circle_marker_097f2e97449fb470d4488d3bde5dfc12.bindPopup(popup_a69938bf3dcba1c3ea0424874783d365)
+        ;
+
+        
+    
+    
+            var circle_marker_188125603774bb5ab2c34f6fd92bee53 = L.circleMarker(
+                [28.474711494658983, 77.36809729101432],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_7c8899fa397256982495e0f0e5474c3c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cde3c85bc1c1fee77b8d18f42ec6d255 = $(`<div id="html_cde3c85bc1c1fee77b8d18f42ec6d255" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_42<br>Bank: ICICI</div>`)[0];
+                popup_7c8899fa397256982495e0f0e5474c3c.setContent(html_cde3c85bc1c1fee77b8d18f42ec6d255);
+            
+        
+
+        circle_marker_188125603774bb5ab2c34f6fd92bee53.bindPopup(popup_7c8899fa397256982495e0f0e5474c3c)
+        ;
+
+        
+    
+    
+            var circle_marker_3d1ab0d603c1e755ad0400789c122152 = L.circleMarker(
+                [12.965536961589374, 77.59844673624511],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_ccd46a9fbe2aba62ca55471d9c892fd0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bdd2e55a4763abb12aba7937adba5c7f = $(`<div id="html_bdd2e55a4763abb12aba7937adba5c7f" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_25<br>Bank: Canara Bank</div>`)[0];
+                popup_ccd46a9fbe2aba62ca55471d9c892fd0.setContent(html_bdd2e55a4763abb12aba7937adba5c7f);
+            
+        
+
+        circle_marker_3d1ab0d603c1e755ad0400789c122152.bindPopup(popup_ccd46a9fbe2aba62ca55471d9c892fd0)
+        ;
+
+        
+    
+    
+            var circle_marker_e3a327c2c25f9fb68f11377e65ae839d = L.circleMarker(
+                [13.105714407043074, 80.289325252441],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_660f0c0647064b6459dde5123b343612 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b517e6c91bc950ea5bdd36c7c56d98b = $(`<div id="html_3b517e6c91bc950ea5bdd36c7c56d98b" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_18<br>Bank: Kotak</div>`)[0];
+                popup_660f0c0647064b6459dde5123b343612.setContent(html_3b517e6c91bc950ea5bdd36c7c56d98b);
+            
+        
+
+        circle_marker_e3a327c2c25f9fb68f11377e65ae839d.bindPopup(popup_660f0c0647064b6459dde5123b343612)
+        ;
+
+        
+    
+    
+            var circle_marker_e3d67ab8c79cc4661cfd5abdc465fece = L.circleMarker(
+                [12.957787792355091, 77.6124971703465],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_00b8b8d6c3c7924472de538ed2d3c427 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5971cf96e39ce8b2d56b60cb9435de97 = $(`<div id="html_5971cf96e39ce8b2d56b60cb9435de97" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_58<br>Bank: Bank of Baroda</div>`)[0];
+                popup_00b8b8d6c3c7924472de538ed2d3c427.setContent(html_5971cf96e39ce8b2d56b60cb9435de97);
+            
+        
+
+        circle_marker_e3d67ab8c79cc4661cfd5abdc465fece.bindPopup(popup_00b8b8d6c3c7924472de538ed2d3c427)
+        ;
+
+        
+    
+    
+            var circle_marker_aa71be4988ad1d2154605211c07d7cda = L.circleMarker(
+                [28.578233514847216, 77.3841131948099],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_beb1a29c469a29505e86cf39883153a9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0338c666e9886f88f15aa52ad9fb62d = $(`<div id="html_e0338c666e9886f88f15aa52ad9fb62d" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_18<br>Bank: Canara Bank</div>`)[0];
+                popup_beb1a29c469a29505e86cf39883153a9.setContent(html_e0338c666e9886f88f15aa52ad9fb62d);
+            
+        
+
+        circle_marker_aa71be4988ad1d2154605211c07d7cda.bindPopup(popup_beb1a29c469a29505e86cf39883153a9)
+        ;
+
+        
+    
+    
+            var circle_marker_b9af8937220c69855e89904284575171 = L.circleMarker(
+                [18.538322886065867, 73.85557527684826],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_bb0430264326e8f16258f6b4cd650d43 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2005c00cfc6d6d78322230a124cafdcb = $(`<div id="html_2005c00cfc6d6d78322230a124cafdcb" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_10<br>Bank: ICICI</div>`)[0];
+                popup_bb0430264326e8f16258f6b4cd650d43.setContent(html_2005c00cfc6d6d78322230a124cafdcb);
+            
+        
+
+        circle_marker_b9af8937220c69855e89904284575171.bindPopup(popup_bb0430264326e8f16258f6b4cd650d43)
+        ;
+
+        
+    
+    
+            var circle_marker_ffad91e1ea3cc266a894c72119eb3cd6 = L.circleMarker(
+                [13.085446369321344, 80.29305756686455],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_524be47501d7b1caa4265d196c8ae308 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_802c68191bc39169d8d47194bd16fcf0 = $(`<div id="html_802c68191bc39169d8d47194bd16fcf0" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_9<br>Bank: Kotak</div>`)[0];
+                popup_524be47501d7b1caa4265d196c8ae308.setContent(html_802c68191bc39169d8d47194bd16fcf0);
+            
+        
+
+        circle_marker_ffad91e1ea3cc266a894c72119eb3cd6.bindPopup(popup_524be47501d7b1caa4265d196c8ae308)
+        ;
+
+        
+    
+    
+            var circle_marker_11ca232b832ffb667174d10061e3d5b9 = L.circleMarker(
+                [19.095326265165323, 72.84812755776494],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_4e5f634214eb148040c30a6d31f43a10 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_57fb213ac66728ba384dfa4946789d52 = $(`<div id="html_57fb213ac66728ba384dfa4946789d52" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_28<br>Bank: Axis</div>`)[0];
+                popup_4e5f634214eb148040c30a6d31f43a10.setContent(html_57fb213ac66728ba384dfa4946789d52);
+            
+        
+
+        circle_marker_11ca232b832ffb667174d10061e3d5b9.bindPopup(popup_4e5f634214eb148040c30a6d31f43a10)
+        ;
+
+        
+    
+    
+            var circle_marker_0a19d5518ea92739f549130f7d8a9ead = L.circleMarker(
+                [13.031156384565096, 77.57490623239094],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_ed5320a81dc49e6cb7be978370b5afbc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3c5a305c5646e7d9dcc2f38d55dc35e4 = $(`<div id="html_3c5a305c5646e7d9dcc2f38d55dc35e4" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_2<br>Bank: Bank of Baroda</div>`)[0];
+                popup_ed5320a81dc49e6cb7be978370b5afbc.setContent(html_3c5a305c5646e7d9dcc2f38d55dc35e4);
+            
+        
+
+        circle_marker_0a19d5518ea92739f549130f7d8a9ead.bindPopup(popup_ed5320a81dc49e6cb7be978370b5afbc)
+        ;
+
+        
+    
+    
+            var circle_marker_1773952036508d81d3d046778e90da06 = L.circleMarker(
+                [19.054771383893936, 72.89406168442774],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_652ce40661135391b74cfcf60513c77e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_62e13bd658cbffdd37746ccf2da00e71 = $(`<div id="html_62e13bd658cbffdd37746ccf2da00e71" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_72<br>Bank: Kotak</div>`)[0];
+                popup_652ce40661135391b74cfcf60513c77e.setContent(html_62e13bd658cbffdd37746ccf2da00e71);
+            
+        
+
+        circle_marker_1773952036508d81d3d046778e90da06.bindPopup(popup_652ce40661135391b74cfcf60513c77e)
+        ;
+
+        
+    
+    
+            var circle_marker_c512b53b9dce2bec1ebd0b58496a7cc2 = L.circleMarker(
+                [19.070840727690538, 72.88887559001276],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_6862cd38ec08aff9832e1cbd8c0609cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5719c3c2554a3283dcec2c7b8413ae78 = $(`<div id="html_5719c3c2554a3283dcec2c7b8413ae78" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_82<br>Bank: SBI</div>`)[0];
+                popup_6862cd38ec08aff9832e1cbd8c0609cb.setContent(html_5719c3c2554a3283dcec2c7b8413ae78);
+            
+        
+
+        circle_marker_c512b53b9dce2bec1ebd0b58496a7cc2.bindPopup(popup_6862cd38ec08aff9832e1cbd8c0609cb)
+        ;
+
+        
+    
+    
+            var circle_marker_c42211afd25de965cac4325953018c0f = L.circleMarker(
+                [13.096044089940587, 80.22491163018495],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_1bfaa739caece2502bf4f55271048daf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1793ef57d6b6d1671fc986970c606e78 = $(`<div id="html_1793ef57d6b6d1671fc986970c606e78" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_57<br>Bank: HDFC</div>`)[0];
+                popup_1bfaa739caece2502bf4f55271048daf.setContent(html_1793ef57d6b6d1671fc986970c606e78);
+            
+        
+
+        circle_marker_c42211afd25de965cac4325953018c0f.bindPopup(popup_1bfaa739caece2502bf4f55271048daf)
+        ;
+
+        
+    
+    
+            var circle_marker_2a2b48130e23964305e819b08693f0ff = L.circleMarker(
+                [22.584865296354437, 88.34891252079065],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d73e923ff3c4728ed112fc5ea616af0a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8870b79177ecf546db76c43cc3bf1d91 = $(`<div id="html_8870b79177ecf546db76c43cc3bf1d91" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_36<br>Bank: Axis</div>`)[0];
+                popup_d73e923ff3c4728ed112fc5ea616af0a.setContent(html_8870b79177ecf546db76c43cc3bf1d91);
+            
+        
+
+        circle_marker_2a2b48130e23964305e819b08693f0ff.bindPopup(popup_d73e923ff3c4728ed112fc5ea616af0a)
+        ;
+
+        
+    
+    
+            var circle_marker_15d262fddc4bc3ba666ff0d6ff7afcab = L.circleMarker(
+                [22.56312725975349, 88.36321102299057],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_e94278b3aba85d07140a44fba4090c60 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4a251a3434f23fad24b13281c96667a = $(`<div id="html_a4a251a3434f23fad24b13281c96667a" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_55<br>Bank: HDFC</div>`)[0];
+                popup_e94278b3aba85d07140a44fba4090c60.setContent(html_a4a251a3434f23fad24b13281c96667a);
+            
+        
+
+        circle_marker_15d262fddc4bc3ba666ff0d6ff7afcab.bindPopup(popup_e94278b3aba85d07140a44fba4090c60)
+        ;
+
+        
+    
+    
+            var circle_marker_911eafd642f701616ef34846d7ee146f = L.circleMarker(
+                [17.376671439025905, 78.48775816577935],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_3145b2a7c4bce52958f9c0154beecc4a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a8131e0d2b1a7787352de39766ad83d4 = $(`<div id="html_a8131e0d2b1a7787352de39766ad83d4" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_108<br>Bank: SBI</div>`)[0];
+                popup_3145b2a7c4bce52958f9c0154beecc4a.setContent(html_a8131e0d2b1a7787352de39766ad83d4);
+            
+        
+
+        circle_marker_911eafd642f701616ef34846d7ee146f.bindPopup(popup_3145b2a7c4bce52958f9c0154beecc4a)
+        ;
+
+        
+    
+    
+            var circle_marker_908849d55d8fbdd6d73f689bc65c7a09 = L.circleMarker(
+                [28.578600045278435, 77.24652124354807],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_8dcf215c8c115e886728cc589da86015 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5f14b8b6419b0210f3d90d1446a2a54f = $(`<div id="html_5f14b8b6419b0210f3d90d1446a2a54f" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_109<br>Bank: HDFC</div>`)[0];
+                popup_8dcf215c8c115e886728cc589da86015.setContent(html_5f14b8b6419b0210f3d90d1446a2a54f);
+            
+        
+
+        circle_marker_908849d55d8fbdd6d73f689bc65c7a09.bindPopup(popup_8dcf215c8c115e886728cc589da86015)
+        ;
+
+        
+    
+    
+            var circle_marker_73f20b5b6eea97e0ba161c3dc700801b = L.circleMarker(
+                [19.141882686778903, 72.8466569066584],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_ba6df56249de0382b6da5af50f9ee99c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_040f4e1e8a9ff45fe637d4336f5610a1 = $(`<div id="html_040f4e1e8a9ff45fe637d4336f5610a1" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_13<br>Bank: HDFC</div>`)[0];
+                popup_ba6df56249de0382b6da5af50f9ee99c.setContent(html_040f4e1e8a9ff45fe637d4336f5610a1);
+            
+        
+
+        circle_marker_73f20b5b6eea97e0ba161c3dc700801b.bindPopup(popup_ba6df56249de0382b6da5af50f9ee99c)
+        ;
+
+        
+    
+    
+            var circle_marker_a4fc76b8243a4dc298258eb899d4ff3b = L.circleMarker(
+                [18.56684223195632, 73.85465931327886],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_7a3be21355e21ced6ae5f631e88d5950 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9e7d0d52f106cd7a718693445286d7a = $(`<div id="html_b9e7d0d52f106cd7a718693445286d7a" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_16<br>Bank: ICICI</div>`)[0];
+                popup_7a3be21355e21ced6ae5f631e88d5950.setContent(html_b9e7d0d52f106cd7a718693445286d7a);
+            
+        
+
+        circle_marker_a4fc76b8243a4dc298258eb899d4ff3b.bindPopup(popup_7a3be21355e21ced6ae5f631e88d5950)
+        ;
+
+        
+    
+    
+            var circle_marker_cb3eab43f386f59883de18cebcea3fc0 = L.circleMarker(
+                [28.498725346939548, 77.40404659021091],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_41d281005f8458d38ae1705ae82c649d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_02ea3da14730f280a0ab2beb392dd065 = $(`<div id="html_02ea3da14730f280a0ab2beb392dd065" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_71<br>Bank: PNB</div>`)[0];
+                popup_41d281005f8458d38ae1705ae82c649d.setContent(html_02ea3da14730f280a0ab2beb392dd065);
+            
+        
+
+        circle_marker_cb3eab43f386f59883de18cebcea3fc0.bindPopup(popup_41d281005f8458d38ae1705ae82c649d)
+        ;
+
+        
+    
+    
+            var circle_marker_1a31a82312c8704ade00e649e81e008d = L.circleMarker(
+                [28.62243157138591, 77.15092683007481],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_aacdfc111c8b080a5591d7d4ed79ceae = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2664df14caf6d5fa40cfe776d72e947b = $(`<div id="html_2664df14caf6d5fa40cfe776d72e947b" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_6<br>Bank: ICICI</div>`)[0];
+                popup_aacdfc111c8b080a5591d7d4ed79ceae.setContent(html_2664df14caf6d5fa40cfe776d72e947b);
+            
+        
+
+        circle_marker_1a31a82312c8704ade00e649e81e008d.bindPopup(popup_aacdfc111c8b080a5591d7d4ed79ceae)
+        ;
+
+        
+    
+    
+            var circle_marker_8397f7dfff3cfeae9665654b1f4f4c3e = L.circleMarker(
+                [19.069561380038444, 72.81695139995321],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_53ed71db4fbde8a62cabebfcc3a24fd1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_58df9141b81f7f024d128c5347e696af = $(`<div id="html_58df9141b81f7f024d128c5347e696af" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_98<br>Bank: HDFC</div>`)[0];
+                popup_53ed71db4fbde8a62cabebfcc3a24fd1.setContent(html_58df9141b81f7f024d128c5347e696af);
+            
+        
+
+        circle_marker_8397f7dfff3cfeae9665654b1f4f4c3e.bindPopup(popup_53ed71db4fbde8a62cabebfcc3a24fd1)
+        ;
+
+        
+    
+    
+            var circle_marker_00a57b39cf38e2d5bc0b0a3974985292 = L.circleMarker(
+                [28.491046964530792, 77.404543162996],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_297d1588696728320c9fd75bcf76dedf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_14dc7f581ac42ec29a0ccce66c92b6f2 = $(`<div id="html_14dc7f581ac42ec29a0ccce66c92b6f2" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_20<br>Bank: ICICI</div>`)[0];
+                popup_297d1588696728320c9fd75bcf76dedf.setContent(html_14dc7f581ac42ec29a0ccce66c92b6f2);
+            
+        
+
+        circle_marker_00a57b39cf38e2d5bc0b0a3974985292.bindPopup(popup_297d1588696728320c9fd75bcf76dedf)
+        ;
+
+        
+    
+    
+            var circle_marker_9860879624cf51baefef243dbf1c417d = L.circleMarker(
+                [18.486069403749635, 73.85878608969261],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_87507e900521f7cb605aefcf51f14589 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7dd2abacdedccca0f2c63a4c1cead9c4 = $(`<div id="html_7dd2abacdedccca0f2c63a4c1cead9c4" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_35<br>Bank: PNB</div>`)[0];
+                popup_87507e900521f7cb605aefcf51f14589.setContent(html_7dd2abacdedccca0f2c63a4c1cead9c4);
+            
+        
+
+        circle_marker_9860879624cf51baefef243dbf1c417d.bindPopup(popup_87507e900521f7cb605aefcf51f14589)
+        ;
+
+        
+    
+    
+            var circle_marker_80155ad4ad645462dff100ccb234bb73 = L.circleMarker(
+                [12.949371886589509, 77.62027679916216],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_61fb703ab3254fe7b1c7a24bea49b516 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4fad2a26dd95d1a9932396c13535ec5 = $(`<div id="html_b4fad2a26dd95d1a9932396c13535ec5" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_41<br>Bank: HDFC</div>`)[0];
+                popup_61fb703ab3254fe7b1c7a24bea49b516.setContent(html_b4fad2a26dd95d1a9932396c13535ec5);
+            
+        
+
+        circle_marker_80155ad4ad645462dff100ccb234bb73.bindPopup(popup_61fb703ab3254fe7b1c7a24bea49b516)
+        ;
+
+        
+    
+    
+            var circle_marker_56972d78aad175e4a704989e5469dbb0 = L.circleMarker(
+                [22.61024234512013, 88.40144586607641],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_52d8cbf95640de02a130bbc22340ab48 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_118bfed417f56321f849aba105808170 = $(`<div id="html_118bfed417f56321f849aba105808170" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_6<br>Bank: ICICI</div>`)[0];
+                popup_52d8cbf95640de02a130bbc22340ab48.setContent(html_118bfed417f56321f849aba105808170);
+            
+        
+
+        circle_marker_56972d78aad175e4a704989e5469dbb0.bindPopup(popup_52d8cbf95640de02a130bbc22340ab48)
+        ;
+
+        
+    
+    
+            var circle_marker_d897dca326bc067cd2a1290e0b991cb4 = L.circleMarker(
+                [17.40888539684929, 78.46399646743757],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_48100a9ab178277b672b3755d78eb07c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e21792c65bf064ad956a172908b2f99 = $(`<div id="html_9e21792c65bf064ad956a172908b2f99" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_40<br>Bank: ICICI</div>`)[0];
+                popup_48100a9ab178277b672b3755d78eb07c.setContent(html_9e21792c65bf064ad956a172908b2f99);
+            
+        
+
+        circle_marker_d897dca326bc067cd2a1290e0b991cb4.bindPopup(popup_48100a9ab178277b672b3755d78eb07c)
+        ;
+
+        
+    
+    
+            var circle_marker_aea300770445eae969418a0c152c1634 = L.circleMarker(
+                [18.568951354306737, 73.847168888068],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d04c534f0397c107519df463f7ab6dbc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f0c82a30fb917ddb94e623cd33bfee30 = $(`<div id="html_f0c82a30fb917ddb94e623cd33bfee30" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_2<br>Bank: PNB</div>`)[0];
+                popup_d04c534f0397c107519df463f7ab6dbc.setContent(html_f0c82a30fb917ddb94e623cd33bfee30);
+            
+        
+
+        circle_marker_aea300770445eae969418a0c152c1634.bindPopup(popup_d04c534f0397c107519df463f7ab6dbc)
+        ;
+
+        
+    
+    
+            var circle_marker_583c5369f9dce5d30f21f88608249a85 = L.circleMarker(
+                [28.49782549647273, 77.36555138416517],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d5e77c0140ad1511bfdb0a318745334d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_62eff25869caf721d83447e7512e7793 = $(`<div id="html_62eff25869caf721d83447e7512e7793" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_74<br>Bank: Canara Bank</div>`)[0];
+                popup_d5e77c0140ad1511bfdb0a318745334d.setContent(html_62eff25869caf721d83447e7512e7793);
+            
+        
+
+        circle_marker_583c5369f9dce5d30f21f88608249a85.bindPopup(popup_d5e77c0140ad1511bfdb0a318745334d)
+        ;
+
+        
+    
+    
+            var circle_marker_0cbde255317f85c17d1693c496c4dfd2 = L.circleMarker(
+                [28.59000558144505, 77.16480773070806],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_2928e4ebf8d6ad009b2aecc0924e347f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4b9544be319b44ab946a5308f97ec71e = $(`<div id="html_4b9544be319b44ab946a5308f97ec71e" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_74<br>Bank: Axis</div>`)[0];
+                popup_2928e4ebf8d6ad009b2aecc0924e347f.setContent(html_4b9544be319b44ab946a5308f97ec71e);
+            
+        
+
+        circle_marker_0cbde255317f85c17d1693c496c4dfd2.bindPopup(popup_2928e4ebf8d6ad009b2aecc0924e347f)
+        ;
+
+        
+    
+    
+            var circle_marker_1cf3888868899a9901be3edef57ccebe = L.circleMarker(
+                [28.58689049275646, 77.20704403346951],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_83a684dfddfaca776f5448cc9ea22063 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03c7030402d9af2bfba4258db0208fe2 = $(`<div id="html_03c7030402d9af2bfba4258db0208fe2" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_89<br>Bank: ICICI</div>`)[0];
+                popup_83a684dfddfaca776f5448cc9ea22063.setContent(html_03c7030402d9af2bfba4258db0208fe2);
+            
+        
+
+        circle_marker_1cf3888868899a9901be3edef57ccebe.bindPopup(popup_83a684dfddfaca776f5448cc9ea22063)
+        ;
+
+        
+    
+    
+            var circle_marker_605035361ec60c3bb1651a592c983caa = L.circleMarker(
+                [28.439334550914793, 77.06736123396533],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_7973ffc9b1f3d6c9b161f61dbfe1ee8d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_230dfac4c5a4dd7700f4f5b6acfa48af = $(`<div id="html_230dfac4c5a4dd7700f4f5b6acfa48af" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_36<br>Bank: SBI</div>`)[0];
+                popup_7973ffc9b1f3d6c9b161f61dbfe1ee8d.setContent(html_230dfac4c5a4dd7700f4f5b6acfa48af);
+            
+        
+
+        circle_marker_605035361ec60c3bb1651a592c983caa.bindPopup(popup_7973ffc9b1f3d6c9b161f61dbfe1ee8d)
+        ;
+
+        
+    
+    
+            var circle_marker_ebc6d469cc9b96d391902dd8fd6f0cb8 = L.circleMarker(
+                [28.600548279683384, 77.22525678461427],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_5b717c7dc4101cd22cba0c3559bba77b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b4e173d711c82f18521cc79e7b12298b = $(`<div id="html_b4e173d711c82f18521cc79e7b12298b" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_86<br>Bank: Kotak</div>`)[0];
+                popup_5b717c7dc4101cd22cba0c3559bba77b.setContent(html_b4e173d711c82f18521cc79e7b12298b);
+            
+        
+
+        circle_marker_ebc6d469cc9b96d391902dd8fd6f0cb8.bindPopup(popup_5b717c7dc4101cd22cba0c3559bba77b)
+        ;
+
+        
+    
+    
+            var circle_marker_bedd84e3ca09e532a2deb0c1a54b00f8 = L.circleMarker(
+                [28.659297232435303, 77.23229244755916],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_7c8530eeff7f4b73f79745cd27b87554 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_70c6ee25e009234c3f00cf4a2d1d6452 = $(`<div id="html_70c6ee25e009234c3f00cf4a2d1d6452" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_76<br>Bank: Kotak</div>`)[0];
+                popup_7c8530eeff7f4b73f79745cd27b87554.setContent(html_70c6ee25e009234c3f00cf4a2d1d6452);
+            
+        
+
+        circle_marker_bedd84e3ca09e532a2deb0c1a54b00f8.bindPopup(popup_7c8530eeff7f4b73f79745cd27b87554)
+        ;
+
+        
+    
+    
+            var circle_marker_3d576308038676bfcfa9bbfa18d4f77f = L.circleMarker(
+                [13.068195929400677, 80.29128364826322],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_5cb4ae24e82460eee58883a3ea82f5ab = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_13b52dc4286104a6dee5211afd16875e = $(`<div id="html_13b52dc4286104a6dee5211afd16875e" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_38<br>Bank: Canara Bank</div>`)[0];
+                popup_5cb4ae24e82460eee58883a3ea82f5ab.setContent(html_13b52dc4286104a6dee5211afd16875e);
+            
+        
+
+        circle_marker_3d576308038676bfcfa9bbfa18d4f77f.bindPopup(popup_5cb4ae24e82460eee58883a3ea82f5ab)
+        ;
+
+        
+    
+    
+            var circle_marker_c3e4cf179cc40fcc1e288d7bab860ed7 = L.circleMarker(
+                [28.612106686688232, 77.20664709339147],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_7eea8d22f5cc3172cfdcad60fdc63bc1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_80213e61cf68507371d3ab185f8a1be6 = $(`<div id="html_80213e61cf68507371d3ab185f8a1be6" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_138<br>Bank: Axis</div>`)[0];
+                popup_7eea8d22f5cc3172cfdcad60fdc63bc1.setContent(html_80213e61cf68507371d3ab185f8a1be6);
+            
+        
+
+        circle_marker_c3e4cf179cc40fcc1e288d7bab860ed7.bindPopup(popup_7eea8d22f5cc3172cfdcad60fdc63bc1)
+        ;
+
+        
+    
+    
+            var circle_marker_1227a75b7758ae13e4dc37c98b7c016e = L.circleMarker(
+                [28.600713369347428, 77.22641555636787],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_aa4559597dd3353ae10ab10eecb5f9f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d6164b0737038f616afe8810bc04435b = $(`<div id="html_d6164b0737038f616afe8810bc04435b" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_91<br>Bank: ICICI</div>`)[0];
+                popup_aa4559597dd3353ae10ab10eecb5f9f7.setContent(html_d6164b0737038f616afe8810bc04435b);
+            
+        
+
+        circle_marker_1227a75b7758ae13e4dc37c98b7c016e.bindPopup(popup_aa4559597dd3353ae10ab10eecb5f9f7)
+        ;
+
+        
+    
+    
+            var circle_marker_28f0551b8a3d78dfc6e03706bbd9db66 = L.circleMarker(
+                [28.632116119692327, 77.17678970513299],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_155c09ca6343c69fe353e6d8f0e93e34 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_027567e55dca6595ca5c56dd21309a15 = $(`<div id="html_027567e55dca6595ca5c56dd21309a15" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_71<br>Bank: ICICI</div>`)[0];
+                popup_155c09ca6343c69fe353e6d8f0e93e34.setContent(html_027567e55dca6595ca5c56dd21309a15);
+            
+        
+
+        circle_marker_28f0551b8a3d78dfc6e03706bbd9db66.bindPopup(popup_155c09ca6343c69fe353e6d8f0e93e34)
+        ;
+
+        
+    
+    
+            var circle_marker_16babe5b7f5bda5d41a31424d49b1ef9 = L.circleMarker(
+                [23.01130821966854, 72.53393676107974],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_56d2ebaa5d96f2d7b13ec06b3c0d77c7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f0279434d4fd7bc4ef3890e96a075a8 = $(`<div id="html_8f0279434d4fd7bc4ef3890e96a075a8" style="width: 100.0%; height: 100.0%;">ATM: ATM_Ahmedabad_26<br>Bank: PNB</div>`)[0];
+                popup_56d2ebaa5d96f2d7b13ec06b3c0d77c7.setContent(html_8f0279434d4fd7bc4ef3890e96a075a8);
+            
+        
+
+        circle_marker_16babe5b7f5bda5d41a31424d49b1ef9.bindPopup(popup_56d2ebaa5d96f2d7b13ec06b3c0d77c7)
+        ;
+
+        
+    
+    
+            var circle_marker_44c15467f26e605154318ca551cf6995 = L.circleMarker(
+                [17.40142313314247, 78.4467157606353],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_5fbc211a4dbec4e70f9a647a18f2baeb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_67736437be5443997c91f82141df2ff5 = $(`<div id="html_67736437be5443997c91f82141df2ff5" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_84<br>Bank: SBI</div>`)[0];
+                popup_5fbc211a4dbec4e70f9a647a18f2baeb.setContent(html_67736437be5443997c91f82141df2ff5);
+            
+        
+
+        circle_marker_44c15467f26e605154318ca551cf6995.bindPopup(popup_5fbc211a4dbec4e70f9a647a18f2baeb)
+        ;
+
+        
+    
+    
+            var circle_marker_2db18adff0cbbffa5a2cd11ce8a674ab = L.circleMarker(
+                [28.555006945283484, 77.36156262154199],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_270d0030a9ea6d1a14bf5dfe7b1b9233 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_95f331ad62e93614d0b1a99f729d8ff2 = $(`<div id="html_95f331ad62e93614d0b1a99f729d8ff2" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_15<br>Bank: Bank of Baroda</div>`)[0];
+                popup_270d0030a9ea6d1a14bf5dfe7b1b9233.setContent(html_95f331ad62e93614d0b1a99f729d8ff2);
+            
+        
+
+        circle_marker_2db18adff0cbbffa5a2cd11ce8a674ab.bindPopup(popup_270d0030a9ea6d1a14bf5dfe7b1b9233)
+        ;
+
+        
+    
+    
+            var circle_marker_a61442f404726e3a8360acf8ee2d332e = L.circleMarker(
+                [18.48727720066488, 73.80633831712954],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_8f685c44e0ea6bdc0369fcfc5d2ca5cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_719e7dcfdc93b64e34fb6dd8234e9e38 = $(`<div id="html_719e7dcfdc93b64e34fb6dd8234e9e38" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_13<br>Bank: Kotak</div>`)[0];
+                popup_8f685c44e0ea6bdc0369fcfc5d2ca5cb.setContent(html_719e7dcfdc93b64e34fb6dd8234e9e38);
+            
+        
+
+        circle_marker_a61442f404726e3a8360acf8ee2d332e.bindPopup(popup_8f685c44e0ea6bdc0369fcfc5d2ca5cb)
+        ;
+
+        
+    
+    
+            var circle_marker_eddebd718bd4240d9a3b463d39653e80 = L.circleMarker(
+                [28.485475846750013, 77.05866062060977],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_bf902b5622eabbabffa0286510c237c0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0f36640c6bb3974291ea126c53b77b7c = $(`<div id="html_0f36640c6bb3974291ea126c53b77b7c" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_40<br>Bank: SBI</div>`)[0];
+                popup_bf902b5622eabbabffa0286510c237c0.setContent(html_0f36640c6bb3974291ea126c53b77b7c);
+            
+        
+
+        circle_marker_eddebd718bd4240d9a3b463d39653e80.bindPopup(popup_bf902b5622eabbabffa0286510c237c0)
+        ;
+
+        
+    
+    
+            var circle_marker_8f87f8db56aae54bb8fbf51a7a168b10 = L.circleMarker(
+                [18.529577602131425, 73.85120276667794],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_8e790a51cca8e03ef7fe725d58047767 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5a7d45acdca481873a3bb46e880124db = $(`<div id="html_5a7d45acdca481873a3bb46e880124db" style="width: 100.0%; height: 100.0%;">ATM: ATM_Pune_94<br>Bank: SBI</div>`)[0];
+                popup_8e790a51cca8e03ef7fe725d58047767.setContent(html_5a7d45acdca481873a3bb46e880124db);
+            
+        
+
+        circle_marker_8f87f8db56aae54bb8fbf51a7a168b10.bindPopup(popup_8e790a51cca8e03ef7fe725d58047767)
+        ;
+
+        
+    
+    
+            var circle_marker_576730bd2bd30519453f04ea1ce178e7 = L.circleMarker(
+                [22.58704330386936, 88.37395779984848],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_989b848ea50a1a1315544ec057fe361c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9acdd358e7eb2152c93d53367415c8c9 = $(`<div id="html_9acdd358e7eb2152c93d53367415c8c9" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_69<br>Bank: PNB</div>`)[0];
+                popup_989b848ea50a1a1315544ec057fe361c.setContent(html_9acdd358e7eb2152c93d53367415c8c9);
+            
+        
+
+        circle_marker_576730bd2bd30519453f04ea1ce178e7.bindPopup(popup_989b848ea50a1a1315544ec057fe361c)
+        ;
+
+        
+    
+    
+            var circle_marker_5d49a8067985e8f136661717cf196551 = L.circleMarker(
+                [17.401080276767743, 78.5097532219398],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_bc74d8d7911b8893de7030b317fedcc9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ab3a11b875a6f6e1112476deaf2c66e9 = $(`<div id="html_ab3a11b875a6f6e1112476deaf2c66e9" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_29<br>Bank: Axis</div>`)[0];
+                popup_bc74d8d7911b8893de7030b317fedcc9.setContent(html_ab3a11b875a6f6e1112476deaf2c66e9);
+            
+        
+
+        circle_marker_5d49a8067985e8f136661717cf196551.bindPopup(popup_bc74d8d7911b8893de7030b317fedcc9)
+        ;
+
+        
+    
+    
+            var circle_marker_9f89abd587a9bf3e94f569e8f72c452f = L.circleMarker(
+                [28.636797285467583, 77.25146044440996],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_18ebafcff93b342f5716bc6701dfe3e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_209f2930346bf254946292be873a2f85 = $(`<div id="html_209f2930346bf254946292be873a2f85" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_13<br>Bank: Axis</div>`)[0];
+                popup_18ebafcff93b342f5716bc6701dfe3e1.setContent(html_209f2930346bf254946292be873a2f85);
+            
+        
+
+        circle_marker_9f89abd587a9bf3e94f569e8f72c452f.bindPopup(popup_18ebafcff93b342f5716bc6701dfe3e1)
+        ;
+
+        
+    
+    
+            var circle_marker_9a9bcb19f9587972a364bd6dd4879c40 = L.circleMarker(
+                [22.564174087332752, 88.3480229289843],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_94b11836c0ae5f599e204f6225db96f1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_66f3be7eed861b7a9a2dd815ff2bd12c = $(`<div id="html_66f3be7eed861b7a9a2dd815ff2bd12c" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_91<br>Bank: Axis</div>`)[0];
+                popup_94b11836c0ae5f599e204f6225db96f1.setContent(html_66f3be7eed861b7a9a2dd815ff2bd12c);
+            
+        
+
+        circle_marker_9a9bcb19f9587972a364bd6dd4879c40.bindPopup(popup_94b11836c0ae5f599e204f6225db96f1)
+        ;
+
+        
+    
+    
+            var circle_marker_2b6e68f35065fc6bf7bb960e0f3bf75e = L.circleMarker(
+                [19.109376923062246, 72.90024871883139],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_f3ef12e628cdaa4ff518a3fa6dff6ba2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b9e6c0b13505344644265025ed512ae9 = $(`<div id="html_b9e6c0b13505344644265025ed512ae9" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_26<br>Bank: Kotak</div>`)[0];
+                popup_f3ef12e628cdaa4ff518a3fa6dff6ba2.setContent(html_b9e6c0b13505344644265025ed512ae9);
+            
+        
+
+        circle_marker_2b6e68f35065fc6bf7bb960e0f3bf75e.bindPopup(popup_f3ef12e628cdaa4ff518a3fa6dff6ba2)
+        ;
+
+        
+    
+    
+            var circle_marker_95a809d22ab72c040b691891d9ccd9a7 = L.circleMarker(
+                [22.985015705343745, 72.55181294044465],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_4011db53e7376c62aa4de394833d596d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e5386207e6b61167b0ec30ea52ffc128 = $(`<div id="html_e5386207e6b61167b0ec30ea52ffc128" style="width: 100.0%; height: 100.0%;">ATM: ATM_Ahmedabad_42<br>Bank: ICICI</div>`)[0];
+                popup_4011db53e7376c62aa4de394833d596d.setContent(html_e5386207e6b61167b0ec30ea52ffc128);
+            
+        
+
+        circle_marker_95a809d22ab72c040b691891d9ccd9a7.bindPopup(popup_4011db53e7376c62aa4de394833d596d)
+        ;
+
+        
+    
+    
+            var circle_marker_cfec627c8459472b36f235c1a6b32750 = L.circleMarker(
+                [22.591221352593156, 88.321098630827],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_ae38513f28df287435cfc29d7e580c20 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f4566357d46e3c70c4dbc82ab915f14a = $(`<div id="html_f4566357d46e3c70c4dbc82ab915f14a" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_18<br>Bank: Kotak</div>`)[0];
+                popup_ae38513f28df287435cfc29d7e580c20.setContent(html_f4566357d46e3c70c4dbc82ab915f14a);
+            
+        
+
+        circle_marker_cfec627c8459472b36f235c1a6b32750.bindPopup(popup_ae38513f28df287435cfc29d7e580c20)
+        ;
+
+        
+    
+    
+            var circle_marker_6303f4271e90585bf1725d689a574e33 = L.circleMarker(
+                [23.004811422123183, 72.50846285947134],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_83c65d3027bf309fa964af335323727d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8143baef77f0f444cdeba28b4b860f46 = $(`<div id="html_8143baef77f0f444cdeba28b4b860f46" style="width: 100.0%; height: 100.0%;">ATM: ATM_Ahmedabad_14<br>Bank: Canara Bank</div>`)[0];
+                popup_83c65d3027bf309fa964af335323727d.setContent(html_8143baef77f0f444cdeba28b4b860f46);
+            
+        
+
+        circle_marker_6303f4271e90585bf1725d689a574e33.bindPopup(popup_83c65d3027bf309fa964af335323727d)
+        ;
+
+        
+    
+    
+            var circle_marker_b3eca3db972a531a43dcdd152eb76de9 = L.circleMarker(
+                [28.587064663351452, 77.19040745029987],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_624832e0cd39875957e9f299950215fc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b655c042bebd31901bd540bf6027b230 = $(`<div id="html_b655c042bebd31901bd540bf6027b230" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_44<br>Bank: PNB</div>`)[0];
+                popup_624832e0cd39875957e9f299950215fc.setContent(html_b655c042bebd31901bd540bf6027b230);
+            
+        
+
+        circle_marker_b3eca3db972a531a43dcdd152eb76de9.bindPopup(popup_624832e0cd39875957e9f299950215fc)
+        ;
+
+        
+    
+    
+            var circle_marker_f36201ea7917d34c3c855f0ddc9c7b0e = L.circleMarker(
+                [12.968311224485369, 77.59858576048002],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_cbd9ccf2146bce309264097e088d0321 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_af6c0a5babf69b99a9bcf5edda13d2ed = $(`<div id="html_af6c0a5babf69b99a9bcf5edda13d2ed" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_36<br>Bank: Axis</div>`)[0];
+                popup_cbd9ccf2146bce309264097e088d0321.setContent(html_af6c0a5babf69b99a9bcf5edda13d2ed);
+            
+        
+
+        circle_marker_f36201ea7917d34c3c855f0ddc9c7b0e.bindPopup(popup_cbd9ccf2146bce309264097e088d0321)
+        ;
+
+        
+    
+    
+            var circle_marker_2c906140c87b14a97182ea9a7f11d2e1 = L.circleMarker(
+                [28.483492893147357, 77.3271056944842],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_900df9df5187a50ecd15a547098a4238 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4cf05b888e29ac4f406a5aa08e1d3e0 = $(`<div id="html_e4cf05b888e29ac4f406a5aa08e1d3e0" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_2<br>Bank: Axis</div>`)[0];
+                popup_900df9df5187a50ecd15a547098a4238.setContent(html_e4cf05b888e29ac4f406a5aa08e1d3e0);
+            
+        
+
+        circle_marker_2c906140c87b14a97182ea9a7f11d2e1.bindPopup(popup_900df9df5187a50ecd15a547098a4238)
+        ;
+
+        
+    
+    
+            var circle_marker_acb768bf8a96cedaf6117be29ca836ed = L.circleMarker(
+                [28.537608612012672, 77.31756483349803],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_92dc712b88bb410e9379053ca17ad443 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f6846e4a1d7e9ac50e134f6b0e92399 = $(`<div id="html_8f6846e4a1d7e9ac50e134f6b0e92399" style="width: 100.0%; height: 100.0%;">ATM: ATM_Noida_8<br>Bank: ICICI</div>`)[0];
+                popup_92dc712b88bb410e9379053ca17ad443.setContent(html_8f6846e4a1d7e9ac50e134f6b0e92399);
+            
+        
+
+        circle_marker_acb768bf8a96cedaf6117be29ca836ed.bindPopup(popup_92dc712b88bb410e9379053ca17ad443)
+        ;
+
+        
+    
+    
+            var circle_marker_094bcfbcf8aadcb99a5f801f211d9b63 = L.circleMarker(
+                [28.556075527173977, 77.19738546832451],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_c9fa80715b17b7b223f05b08a864e05f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8bbe64ce7c78b6bcff70e48fb84c11b6 = $(`<div id="html_8bbe64ce7c78b6bcff70e48fb84c11b6" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_101<br>Bank: ICICI</div>`)[0];
+                popup_c9fa80715b17b7b223f05b08a864e05f.setContent(html_8bbe64ce7c78b6bcff70e48fb84c11b6);
+            
+        
+
+        circle_marker_094bcfbcf8aadcb99a5f801f211d9b63.bindPopup(popup_c9fa80715b17b7b223f05b08a864e05f)
+        ;
+
+        
+    
+    
+            var circle_marker_9d83c01d489a98b4274402296316f51f = L.circleMarker(
+                [13.100299487110162, 80.27228883269744],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_1fc22e21f136f5e117189bf24c840d42 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a647a5ea8f1b610c49da06a27ab3143 = $(`<div id="html_4a647a5ea8f1b610c49da06a27ab3143" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_76<br>Bank: Canara Bank</div>`)[0];
+                popup_1fc22e21f136f5e117189bf24c840d42.setContent(html_4a647a5ea8f1b610c49da06a27ab3143);
+            
+        
+
+        circle_marker_9d83c01d489a98b4274402296316f51f.bindPopup(popup_1fc22e21f136f5e117189bf24c840d42)
+        ;
+
+        
+    
+    
+            var circle_marker_979dfb5edd588a69612c6199873052dd = L.circleMarker(
+                [19.106042087306903, 72.86397928793107],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_71fe815accedba1b7bb15e9f506a0fe7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7e989fe90fece587054f52691cb5ba8d = $(`<div id="html_7e989fe90fece587054f52691cb5ba8d" style="width: 100.0%; height: 100.0%;">ATM: ATM_Mumbai_37<br>Bank: Bank of Baroda</div>`)[0];
+                popup_71fe815accedba1b7bb15e9f506a0fe7.setContent(html_7e989fe90fece587054f52691cb5ba8d);
+            
+        
+
+        circle_marker_979dfb5edd588a69612c6199873052dd.bindPopup(popup_71fe815accedba1b7bb15e9f506a0fe7)
+        ;
+
+        
+    
+    
+            var circle_marker_91f02352fe1d2509b12304d3e8b0dd3e = L.circleMarker(
+                [12.994529888423912, 77.60638192821146],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_baf84cfb860b23750eade689ec9907d0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4c81b4cccd9ee6d2939658dadd041be3 = $(`<div id="html_4c81b4cccd9ee6d2939658dadd041be3" style="width: 100.0%; height: 100.0%;">ATM: ATM_Bangalore_39<br>Bank: HDFC</div>`)[0];
+                popup_baf84cfb860b23750eade689ec9907d0.setContent(html_4c81b4cccd9ee6d2939658dadd041be3);
+            
+        
+
+        circle_marker_91f02352fe1d2509b12304d3e8b0dd3e.bindPopup(popup_baf84cfb860b23750eade689ec9907d0)
+        ;
+
+        
+    
+    
+            var circle_marker_2337e4d89cb7fd36f97b72d5d5004da9 = L.circleMarker(
+                [17.406370058004402, 78.50413436671026],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_6875dcd8e4ab7b714866a43f8660ef40 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_36f6628dc039bb914905d66cd6b94800 = $(`<div id="html_36f6628dc039bb914905d66cd6b94800" style="width: 100.0%; height: 100.0%;">ATM: ATM_Hyderabad_41<br>Bank: Canara Bank</div>`)[0];
+                popup_6875dcd8e4ab7b714866a43f8660ef40.setContent(html_36f6628dc039bb914905d66cd6b94800);
+            
+        
+
+        circle_marker_2337e4d89cb7fd36f97b72d5d5004da9.bindPopup(popup_6875dcd8e4ab7b714866a43f8660ef40)
+        ;
+
+        
+    
+    
+            var circle_marker_6dfc5e152b0f790adf8b9bf9b5bd5940 = L.circleMarker(
+                [22.518507397147648, 88.36686338312653],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_722d6c3c2303ae9cf2401f9eaee0a05e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53e11157fed4a21cdfe45af28f65b0af = $(`<div id="html_53e11157fed4a21cdfe45af28f65b0af" style="width: 100.0%; height: 100.0%;">ATM: ATM_Kolkata_86<br>Bank: SBI</div>`)[0];
+                popup_722d6c3c2303ae9cf2401f9eaee0a05e.setContent(html_53e11157fed4a21cdfe45af28f65b0af);
+            
+        
+
+        circle_marker_6dfc5e152b0f790adf8b9bf9b5bd5940.bindPopup(popup_722d6c3c2303ae9cf2401f9eaee0a05e)
+        ;
+
+        
+    
+    
+            var circle_marker_d37676bb04997e22b45a5a16d609bf49 = L.circleMarker(
+                [28.609627377947373, 77.23671333557932],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_d97f705e4ee7b8c35c5d47d97620873b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_47c9c541776876496f96dd07282a37af = $(`<div id="html_47c9c541776876496f96dd07282a37af" style="width: 100.0%; height: 100.0%;">ATM: ATM_Delhi_104<br>Bank: Canara Bank</div>`)[0];
+                popup_d97f705e4ee7b8c35c5d47d97620873b.setContent(html_47c9c541776876496f96dd07282a37af);
+            
+        
+
+        circle_marker_d37676bb04997e22b45a5a16d609bf49.bindPopup(popup_d97f705e4ee7b8c35c5d47d97620873b)
+        ;
+
+        
+    
+    
+            var circle_marker_099340c3fdf0071812f238e07e8c2591 = L.circleMarker(
+                [13.04468828693805, 80.26451743880885],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_08690d0014b06b54ac4c3e940d951504 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_02662afc8ca51bbb32ee10236fb0de39 = $(`<div id="html_02662afc8ca51bbb32ee10236fb0de39" style="width: 100.0%; height: 100.0%;">ATM: ATM_Chennai_20<br>Bank: PNB</div>`)[0];
+                popup_08690d0014b06b54ac4c3e940d951504.setContent(html_02662afc8ca51bbb32ee10236fb0de39);
+            
+        
+
+        circle_marker_099340c3fdf0071812f238e07e8c2591.bindPopup(popup_08690d0014b06b54ac4c3e940d951504)
+        ;
+
+        
+    
+    
+            var circle_marker_3057e6daabfc36fd048ce54b6171478d = L.circleMarker(
+                [28.4125190815195, 77.10417371881654],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_94711c2948cd47c7a8f660a8649b0648 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dae11d39759396cb24ffa951ea28a435 = $(`<div id="html_dae11d39759396cb24ffa951ea28a435" style="width: 100.0%; height: 100.0%;">ATM: ATM_Gurgaon_24<br>Bank: ICICI</div>`)[0];
+                popup_94711c2948cd47c7a8f660a8649b0648.setContent(html_dae11d39759396cb24ffa951ea28a435);
+            
+        
+
+        circle_marker_3057e6daabfc36fd048ce54b6171478d.bindPopup(popup_94711c2948cd47c7a8f660a8649b0648)
+        ;
+
+        
+    
+    
+            var circle_marker_9661f269390f623e9e52362dcf7e8917 = L.circleMarker(
+                [22.96646846005521, 72.51175536143235],
+                {"bubblingMouseEvents": true, "color": "green", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "green", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc);
+        
+    
+        var popup_aa4785f402c0c6bd3c74f248a50b5018 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_165b7383ccb44644eeee7aa11c5060d4 = $(`<div id="html_165b7383ccb44644eeee7aa11c5060d4" style="width: 100.0%; height: 100.0%;">ATM: ATM_Ahmedabad_31<br>Bank: Canara Bank</div>`)[0];
+                popup_aa4785f402c0c6bd3c74f248a50b5018.setContent(html_165b7383ccb44644eeee7aa11c5060d4);
+            
+        
+
+        circle_marker_9661f269390f623e9e52362dcf7e8917.bindPopup(popup_aa4785f402c0c6bd3c74f248a50b5018)
+        ;
+
+        
+    
+    
+            var layer_control_23f38d012b8a5ef750c682b3df28b6c5_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_f3d91b6b195f0875e68d7d724a7b42a6,
+                },
+                overlays :  {
+                    "macro_element_8a4dd99880b69688c34349490b2003d7" : heat_map_8a4dd99880b69688c34349490b2003d7,
+                    "Hotspots" : feature_group_c56f45bc1713077a06d29c6e56471567,
+                    "Active Alerts" : feature_group_1abb6177ab4519de65b9bcf18d58bc1d,
+                    "ATM Locations" : feature_group_8c7b6ae0ccc383d5703ddecd1f152bdc,
+                },
+            };
+            let layer_control_23f38d012b8a5ef750c682b3df28b6c5 = L.control.layers(
+                layer_control_23f38d012b8a5ef750c682b3df28b6c5_layers.base_layers,
+                layer_control_23f38d012b8a5ef750c682b3df28b6c5_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_d2878ea5bad3ac6cfe495d3cfd641a35);
+
+        
+</script>
+</html>
